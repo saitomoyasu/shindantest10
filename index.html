@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>あなたはどんな社長？ — CLUB PRESTIGE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070506;
+  --gold-1: #F9E5A0;
+  --gold-2: #D4AF37;
+  --gold-line: rgba(212, 175, 55, 0.48);
+  --ink: #FAF5E8;
+  --muted: #C2B08E;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; min-height: 100%;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212,175,55,0.24), transparent 62%),
+    radial-gradient(ellipse 65% 45% at 15% 85%, rgba(166,124,46,0.16), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 90%, rgba(212,175,55,0.14), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans JP", sans-serif;
+  padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 468px; margin: 0 auto; padding: 24px 0 60px; }
+.frame {
+  position: relative;
+  border: 1.5px solid var(--gold-line);
+  border-radius: 28px;
+  padding: 32px 22px 28px;
+  background:
+    repeating-linear-gradient(125deg, rgba(212,175,55,0.03) 0px, rgba(212,175,55,0.03) 2px, transparent 2px, transparent 10px),
+    linear-gradient(180deg, rgba(25,19,13,0.96), rgba(8,6,5,0.99));
+  box-shadow: 0 28px 70px rgba(0,0,0,0.82), 0 0 38px rgba(212,175,55,0.12), inset 0 0 0 1px rgba(249,229,160,0.12);
+  overflow: hidden;
+}
+.frame::before {
+  content: ""; position: absolute; inset: 8px;
+  border: 1px solid rgba(212,175,55,0.28); border-radius: 22px; pointer-events: none;
+}
+.crest { text-align: center; margin-bottom: 14px; }
+.crest-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid var(--gold-1);
+  font-family: "Cinzel", serif; font-size: 25px; font-weight: 700; color: var(--gold-1);
+  background: radial-gradient(circle, rgba(249,229,160,0.24), rgba(20,14,8,0.9) 75%);
+  box-shadow: 0 0 24px rgba(212,175,55,0.32);
+}
+.brand-en { margin-top: 10px; font-family: "Cinzel", serif; font-size: 13px; letter-spacing: 0.28em; color: var(--gold-1); }
+.brand-sub { font-family: "Cinzel", serif; font-size: 9px; letter-spacing: 0.34em; color: var(--muted); margin-top: 3px; }
+.divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px auto; width: 80%; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-2), transparent); }
+.divider span { color: var(--gold-1); font-size: 10px; }
+
+#start, #quiz, #result { display: none; }
+.hero-title {
+  font-family: "Shippori Mincho", serif; font-weight: 800;
+  font-size: clamp(32px, 8.5vw, 40px); line-height: 1.3; letter-spacing: 0.05em;
+  text-align: center; margin: 8px 0;
+  background: linear-gradient(180deg, #FFF7D6 0%, #D4AF37 58%, #9C7224 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-catch { font-family: "Shippori Mincho", serif; font-size: 19px; font-weight: 600; letter-spacing: 0.12em; text-align: center; margin: 10px 0 26px; }
+.gold-btn {
+  display: block; width: 100%; border: 1.5px solid var(--gold-1); border-radius: 999px; padding: 18px 20px; cursor: pointer;
+  background: linear-gradient(180deg, #2C2217 0%, #0E0B07 52%, #211910 100%);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.7), 0 0 24px rgba(212,175,55,0.28), inset 0 1px 0 rgba(255,243,190,0.5);
+  transition: transform 0.15s ease;
+}
+.gold-btn:hover { transform: translateY(-2px); }
+.gold-btn .btn-jp {
+  display: block; font-family: "Shippori Mincho", serif; font-size: 27px; font-weight: 800; letter-spacing: 0.24em;
+  background: linear-gradient(180deg, #FFF7D6 0%, #D4AF37 70%, #AD8227 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.gold-btn .btn-en { display: block; margin-top: 4px; font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 0.22em; color: var(--muted); }
+.start-footer { margin-top: 22px; text-align: center; font-family: "Cinzel", serif; font-size: 9px; letter-spacing: 0.18em; color: var(--muted); }
+.pill-tag { display: inline-block; margin-top: 10px; padding: 5px 14px; border: 1px solid rgba(212,175,55,0.48); border-radius: 999px; font-size: 10px; letter-spacing: 0.16em; color: var(--gold-1); }
+
+.progress-meta { display: flex; justify-content: space-between; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 0.16em; color: var(--gold-1); margin-bottom: 8px; }
+.progress { height: 4px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #8F6B29, #F9E5A0, #D4AF37); transition: width 0.3s ease; }
+.axis-tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--gold-1); border: 1px solid var(--gold-line); background: rgba(212,175,55,0.08); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+.qtext { font-family: "Shippori Mincho", serif; font-size: 20px; font-weight: 700; line-height: 1.55; margin: 0 0 18px; color: #FFF8E7; }
+.opt {
+  display: block; width: 100%; text-align: left; border: 1px solid rgba(212,175,55,0.34); background: rgba(255,255,255,0.03);
+  color: var(--ink); font-size: 14px; padding: 15px 18px; margin-bottom: 12px; border-radius: 14px; cursor: pointer; transition: 0.15s ease;
+}
+.opt:hover { border-color: var(--gold-1); background: rgba(212,175,55,0.12); transform: translateX(3px); }
+
+.result-kicker { text-align: center; font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 0.28em; color: var(--gold-1); }
+.result-code { text-align: center; font-family: "Cinzel", serif; font-size: 12px; letter-spacing: 0.2em; color: var(--muted); margin-top: 6px; }
+.result-name {
+  text-align: center; font-family: "Shippori Mincho", serif; font-size: 27px; font-weight: 800; line-height: 1.35; margin: 10px 0 16px;
+  background: linear-gradient(180deg, #FFF7D6 0%, #D4AF37 65%, #9C7224 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.roast-box { background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.3); border-radius: 14px; padding: 16px; font-size: 14px; line-height: 1.85; margin-bottom: 14px; }
+.quote-box { text-align: center; font-family: "Shippori Mincho", serif; font-size: 15px; font-weight: 700; color: var(--gold-1); padding: 13px 14px; border-top: 1px solid rgba(212,175,55,0.25); border-bottom: 1px solid rgba(212,175,55,0.25); margin-bottom: 16px; }
+.detail-list { display: grid; gap: 10px; margin-bottom: 18px; }
+.detail-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.24); border-radius: 12px; padding: 12px 14px; }
+.detail-label { font-family: "Cinzel", "Noto Sans JP", serif; font-size: 10px; letter-spacing: 0.14em; color: var(--gold-2); margin-bottom: 4px; }
+.detail-val { font-size: 13.5px; line-height: 1.7; }
+
+.pay-btn {
+  display: block; width: 100%; border: none; border-radius: 999px; padding: 16px 18px; cursor: pointer;
+  background: linear-gradient(135deg, #F9E5A0 0%, #D4AF37 52%, #A67C2E 100%);
+  color: #141008; font-family: "Shippori Mincho", serif; font-size: 15px; font-weight: 800; line-height: 1.45;
+  box-shadow: 0 10px 26px rgba(212,175,55,0.28);
+}
+.paid-dossier {
+  display: none; margin-top: 14px; padding: 16px; border-radius: 16px;
+  border: 1px solid rgba(249,229,160,0.55);
+  background: linear-gradient(180deg, rgba(212,175,55,0.13), rgba(18,13,9,0.92));
+}
+.paid-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: "Cinzel", "Noto Sans JP", serif; font-size: 11px; letter-spacing: 0.16em;
+  color: var(--gold-1); margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 1px solid rgba(212,175,55,0.3);
+}
+.paid-grid { display: grid; gap: 10px; }
+.paid-card { background: rgba(0,0,0,0.35); border: 1px solid rgba(212,175,55,0.26); border-radius: 12px; padding: 12px 13px; }
+.paid-card h4 { margin: 0 0 5px; font-size: 12px; color: var(--gold-1); letter-spacing: 0.06em; }
+.paid-card p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--ink); }
+
+.retry-btn { display: block; width: 100%; margin-top: 14px; background: transparent; border: 1px solid rgba(212,175,55,0.35); color: var(--muted); border-radius: 999px; padding: 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+footer { margin-top: 20px; text-align: center; font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 0.2em; color: rgba(194,176,142,0.65); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="frame">
+    <div class="crest">
+      <div class="crest-mark">P</div>
+      <div class="brand-en">CLUB PRESTIGE</div>
+      <div class="brand-sub">PRESENTS</div>
+    </div>
+
+    <div id="start">
+      <div class="divider"><span>◆</span></div>
+      <h1 class="hero-title">あなたは<br>どんな社長？</h1>
+      <div class="divider"><span>◆</span></div>
+      <p class="hero-catch">今夜、社長力が試される。</p>
+      <button class="gold-btn" id="startBtn">
+        <span class="btn-jp">挑む</span>
+        <span class="btn-en">START THE NIGHT // 診断スタート</span>
+      </button>
+      <div class="start-footer">
+        CLUB PRESTIGE · 16 TYPES MBTI-BASED CEO ASSESSMENT
+        <div><span class="pill-tag">夜の社長力検定 / 全16タイプ</span></div>
+      </div>
+    </div>
+
+    <div id="quiz">
+      <div class="progress-meta"><span id="qnum">QUESTION 01 / 08</span><span id="qpct">0%</span></div>
+      <div class="progress"><div class="progress-fill" id="progFill" style="width:0%;"></div></div>
+      <div class="axis-tag" id="axisTag"></div>
+      <h2 class="qtext" id="qtext"></h2>
+      <div id="opts"></div>
+    </div>
+
+    <div id="result">
+      <div class="result-kicker">EXECUTIVE NIGHT DIAGNOSIS</div>
+      <div class="result-code" id="typeCode"></div>
+      <div class="result-name" id="typeName"></div>
+      <div class="roast-box" id="roastText"></div>
+      <div class="quote-box" id="quoteText"></div>
+      <div class="detail-list">
+        <div class="detail-item"><div class="detail-label">ADVICE // 今夜の振る舞いアドバイス</div><div class="detail-val" id="adviceText"></div></div>
+        <div class="detail-item"><div class="detail-label">LUCKY ITEM // ラッキーアイテム</div><div class="detail-val" id="itemText"></div></div>
+        <div class="detail-item"><div class="detail-label">TONIGHT'S DRINK // 今日飲むお酒</div><div class="detail-val" id="drinkText"></div></div>
+      </div>
+
+      <button class="pay-btn" id="payBtn">詳細は課金コンテンツ<br>社長だから三百円くらい出せ</button>
+      <div class="paid-dossier" id="paidDossier">
+        <div class="paid-header"><span>VIP DOSSIER // 極秘カルテ解禁</span><span>¥300 DEMO</span></div>
+        <div class="paid-grid">
+          <div class="paid-card"><h4>01. 細かい性格分析</h4><p id="paidPersonality"></p></div>
+          <div class="paid-card"><h4>02. 好き嫌い・地雷ポイント</h4><p id="paidLikesDislikes"></p></div>
+          <div class="paid-card"><h4>03. こう見られがちだが、本当はこう</h4><p id="paidGap"></p></div>
+          <div class="paid-card"><h4>04. 次に投資すべきビジネス</h4><p id="paidInvest"></p></div>
+        </div>
+      </div>
+      <button class="retry-btn" id="retryBtn">もう一度、挑む</button>
+    </div>
+  </div>
+  <footer>CLUB PRESTIGE — NIGHT ASSESSMENT</footer>
+</div>
+<script>
+const AXES = [
+  { tag: "AXIS 01 · 人前での振る舞い", qs: [
+    { text: "宴会の席、気づいたら自分は？", opts: ["主役として盛り上げている", "静かに聞き役に回っている"] },
+    { text: "スピーチを頼まれたら？", opts: ["喜んで引き受ける", "できれば誰かに譲りたい"] }
+  ]},
+  { tag: "AXIS 02 · お金の使い方", qs: [
+    { text: "部下の慰労会、費用は？", opts: ["パーッと気前よく出す", "きっちり予算内に収める"] },
+    { text: "高級品を選ぶとき重視するのは？", opts: ["見栄・ブランド力", "コスパ・実用性"] }
+  ]},
+  { tag: "AXIS 03 · 仕事への向き合い方", qs: [
+    { text: "一番誇りに思うのは？", opts: ["現場で培ってきた経験", "今の肩書き・地位"] },
+    { text: "社員にどう呼ばれたい？", opts: ["気さくにあだ名や下の名前で", "きちんと「社長」「代表」と"] }
+  ]},
+  { tag: "AXIS 04 · 素の自分", qs: [
+    { text: "お酒が入ると？", opts: ["感情が出やすく饒舌になる", "普段とあまり変わらない"] },
+    { text: "下ネタや際どい冗談については？", opts: ["けっこう好きな方", "あまり得意ではない"] }
+  ]}
+];
+const RESULTS = [
+  {
+    "code": "EGFP",
+    "mbti": "ENFP/ESTP風",
+    "name": "社員に怒られる社長",
+    "roast": "部下に影で突っ込まれてそう(笑) でも、ちゃんと叱られる懐の深さ、それも社長の器ですよね。",
+    "quote": "「まあまあ、細かいことは飲みながら話そうや！」",
+    "advice": "勢いと愛嬌で場を回す天才。あえてツッコませると最高に盛り上がります。",
+    "item": "ゴールドのライター",
+    "drink": "ドン・ペリニヨン",
+    "paidSections": {
+      "personality": "好奇心と瞬発力で事業を前へ進める熱血型。数字の詰めや事務処理は後回しにしがちだが、人の心を動かす温度感は群を抜いている。",
+      "likesDislikes": "好きなもの：新しい企画・乾杯の瞬間・本音でぶつかる仲間／嫌いなもの：細かいルール縛り・長引く会議・空気の読めない説教",
+      "gap": "「頼りない・ノリだけ」と見られがちだが、本当は修羅場での決断が速く、困った社員の尻拭いを一番やってきた義理堅いタイプ。",
+      "invest": "会員制コミュニティ／体験型エンタメ・D2Cブランド／ナイト系・イベントプロデュース"
+    }
+  },
+  {
+    "code": "EGFC",
+    "mbti": "ENFJ風",
+    "name": "敏腕ではなく敏感社長",
+    "roast": "繊細すぎません?(笑) でも細かいことに気づけるからこそ、信頼される社長なんですよね。",
+    "quote": "「……今、ちょっと空気変わらなかった？」",
+    "advice": "人の顔色を読みすぎ注意。今夜はグラスを傾けて自分のペースを楽しんで。",
+    "item": "シルクのポケットチーフ",
+    "drink": "ロゼ・シャンパン",
+    "paidSections": {
+      "personality": "対人レーダーが極端に高い共感型リーダー。場の空気や相手の微細な変化を察知して先回りできるため、組織の離職率を下げられる。",
+      "likesDislikes": "好きなもの：気配りが行き届いた空間・丁寧な手紙・美しい夜景／嫌いなもの：無神経なマウント・不機嫌な沈黙・板挟みの放置",
+      "gap": "「優柔不断・気を使いすぎ」と見られがちだが、本当は誰よりも勝敗の分岐点を読んでおり、水面下で根回しを完璧に済ませている。",
+      "invest": "ヘルスケア・ウェルネス事業／プレミアム人材紹介／ラグジュアリー接客・スクール運営"
+    }
+  },
+  {
+    "code": "EGTP",
+    "mbti": "ENTP風",
+    "name": "ボンボン社長",
+    "roast": "苦労知らなそう(笑) でも、恵まれた環境を活かせるのも立派な才能ですよ。",
+    "quote": "「え、それ普通みんな持ってないの？」",
+    "advice": "悪気のない天然発言が武器。現場の苦労話を「へぇ〜！」と聞くと好感度爆上がり。",
+    "item": "限定腕時計",
+    "drink": "クリュッグ",
+    "paidSections": {
+      "personality": "資本・人脈・情報のレバレッジを軽やかに扱う拡張型。前例にとらわれない発想で、新しい市場の入口を切り開く力がある。",
+      "likesDislikes": "好きなもの：希少な限定品・スピード感・知的な冗談／嫌いなもの：出し惜しみ・ケチくさい交渉・退屈なルーティン",
+      "gap": "「世間知らず・お坊ちゃん」と見られがちだが、本当は損切りや撤退の判断がクールで、勝ち馬に乗る嗅覚が鋭い。",
+      "invest": "AI×クリエイティブ事業／シード投資・エンジェル枠／クロスボーダーEC・IPライセンス"
+    }
+  },
+  {
+    "code": "EGTC",
+    "mbti": "ENTJ風",
+    "name": "家庭に疎かな社長",
+    "roast": "家より仕事優先しすぎ(笑) でも、それだけ仕事に情熱を注げる人、なかなかいません。",
+    "quote": "「ちょっと待って、1件だけメール返させて。」",
+    "advice": "今夜くらいはスマホを伏せて、目の前のグラスと会話に集中してみましょう。",
+    "item": "黒革のシステム手帳",
+    "drink": "白州 18年 ロック",
+    "paidSections": {
+      "personality": "目標達成への執着と構造化能力がずば抜けた戦略家。事業フェーズごとに必要な人材と資金を配置し、最短距離でスケールさせる。",
+      "likesDislikes": "好きなもの：圧倒的な成果・タイムパフォーマンス・研ぎ澄まされた道具／嫌いなもの：目的のない雑談・言い訳・遅延",
+      "gap": "「冷徹・家庭軽視」と見られがちだが、本当は家族や仲間を『守るべき資産』として最優先しており、背中で未来を買っている。",
+      "invest": "SaaS・業務自動化／インフラ・エネルギー関連／M&Aロールアップ型事業"
+    }
+  },
+  {
+    "code": "ESFP",
+    "mbti": "ESFP風",
+    "name": "やたら飲み好き社長",
+    "roast": "ちょっと飲みすぎでは?(笑) でも、酒の席を大事にできる人は人望も厚いんですよね。",
+    "quote": "「とりあえずもう1杯いこう！まだ序盤でしょ！」",
+    "advice": "合間にチェイサーを挟むだけで、最後までカッコいい社長でいられます。",
+    "item": "ウコンの力プレミアム",
+    "drink": "響 ハイボール",
+    "paidSections": {
+      "personality": "現場の熱量と交際費をそのまま信用資産に変える社交型。会食や夜の席で案件が動く、リアル接点最強のオーナー。",
+      "likesDislikes": "好きなもの：乾杯の熱気・旬の食材・サプライズ／嫌いなもの：堅苦しい建前・孤立・シラフの説教",
+      "gap": "「ただの酒好き・自己管理が甘い」と見られがちだが、本当は相手の懐に飛び込むタイミングが絶妙で、紹介連鎖を生むハブ。",
+      "invest": "飲食・バー業態の多店舗展開／ローカル観光・インバウンド企画／酒類・フードブランド"
+    }
+  },
+  {
+    "code": "ESFC",
+    "mbti": "ESFJ風",
+    "name": "少し黒い社長",
+    "roast": "ちょっと黒い噂ありそう(笑) でも、清廉潔白なだけじゃ社長は務まらないですもんね。",
+    "quote": "「ここだけの話なんだけどさ……。」",
+    "advice": "全部を語らず余白を残すと、相手が勝手に惹き込まれます。",
+    "item": "ダークトーンのカフス",
+    "drink": "マッカラン 12年 ストレート",
+    "paidSections": {
+      "personality": "裏事情や利害のバランスを読む交渉型。表の顔と裏の顔を使い分け、グレーゾーンの課題をスマートに交通整理する。",
+      "likesDislikes": "好きなもの：秘密の共有・駆け引き・質の良い情報／嫌いなもの：無防備な暴露・裏切り・単純すぎる嘘",
+      "gap": "「腹黒い・信用できない」と見られがちだが、本当は守秘義務と義理を重んじ、味方と決めた相手は最後まで裏切らない。",
+      "invest": "B2Bコンサル・仲介ビジネス／セキュリティ・危機管理／会員制サロン・紹介制事業"
+    }
+  },
+  {
+    "code": "ESTP",
+    "mbti": "ESTP風",
+    "name": "代表と呼ばれたい社長",
+    "roast": "「社長」より「代表」呼びにこだわりすぎ(笑) でも、肩書きにこだわれるのは向上心の証です。",
+    "quote": "「うちは社長じゃなくて“代表”って呼ぶ文化でさ。」",
+    "advice": "昔の失敗談を1つだけ披露すると一気に親近感が出ます。",
+    "item": "マットブラックの名刺入れ",
+    "drink": "ベル・エポック",
+    "paidSections": {
+      "personality": "ブランド演出と自己プロデュースに長けた表現型。肩書きや世界観を磨き、顧客の憧れを喚起することで単価を引き上げる。",
+      "likesDislikes": "好きなもの：洗練された世界観・拍手・トレンド先取り／嫌いなもの：安っぽい妥協・無名扱い・ダサい資料",
+      "gap": "「見栄っ張り・形から入る」と見られがちだが、本当は『第一印象が事業を救う』ことを理解した合理的なマーケター。",
+      "invest": "パーソナルブランド事業／アパレル・ライフスタイル雑貨／PR・インフルエンサー事務所"
+    }
+  },
+  {
+    "code": "ESTC",
+    "mbti": "ESTJ風",
+    "name": "自称社長",
+    "roast": "本当に社長かあやしい(笑) でも、自分を堂々と社長と名乗れる度胸、それも才能ですよ。",
+    "quote": "「まあ、いろいろ手広くやってまして。」",
+    "advice": "具体的な数字やエピソードを1つ添えるだけで説得力が3倍になります。",
+    "item": "ネクタイピン",
+    "drink": "ヴーヴ・クリコ",
+    "paidSections": {
+      "personality": "ハッタリと行動力で突破口を開く開拓型。肩書きの枠を超えて複数の案件を同時並行で動かし、チャンスを掴みにいく。",
+      "likesDislikes": "好きなもの：逆転劇・大きな夢・ノリの良い仲間／嫌いなもの：頭でっかちな評論・縮小均衡・冷めた視線",
+      "gap": "「口だけ・盛りがち」と見られがちだが、本当は言葉にした目標を現実に引き寄せる自己暗示力と胆力がある。",
+      "invest": "営業代行・リード獲得事業／イベント・展示会出展支援／副業・スモールM&Aの実験場"
+    }
+  },
+  {
+    "code": "IGFP",
+    "mbti": "INFP風",
+    "name": "社長の中の社長",
+    "roast": "存在感ありすぎて逆に怖い(笑) でも、間違いなく本物のカリスマ経営者ですね。",
+    "quote": "「……なるほど、面白いね。」",
+    "advice": "最初に少しだけ笑顔を見せるだけで、周囲が一気に安心します。",
+    "item": "ヴィンテージ万年筆",
+    "drink": "山崎 12年 ロック",
+    "paidSections": {
+      "personality": "静かな威厳と美意識を併せ持つ重鎮型。多くを語らずとも決裁の重みが伝わり、本物志向の顧客や投資家を引き寄せる。",
+      "likesDislikes": "好きなもの：本物の工芸品・静寂・筋の通った美学／嫌いなもの：軽薄な媚び・騒がしい虚勢・安売り",
+      "gap": "「近寄りがたい・怖い」と見られがちだが、本当は弱者の痛みや努力を深く理解しており、静かに最大の支援をする。",
+      "invest": "プライベートバンク的資産管理／アート・希少不動産／老舗・伝統産業の事業承継"
+    }
+  },
+  {
+    "code": "IGFC",
+    "mbti": "INFJ風",
+    "name": "サラリー社長",
+    "roast": "雇われ感すごい(笑) でも、組織の中でちゃんと信頼されてきた証でもありますよね。",
+    "quote": "「いやぁ、上との調整が大変で……。」",
+    "advice": "板挟みの立場を忘れて、今夜は1人の男として思い切り甘えてみましょう。",
+    "item": "上質な靴べら",
+    "drink": "白州 ハイボール",
+    "paidSections": {
+      "personality": "調整力と再現性に優れた実務統括型。オーナーの意図を翻訳して現場に落とし込み、組織を安定稼働させるプロフェッショナル。",
+      "likesDislikes": "好きなもの：整頓された仕組み・感謝の言葉・安心感／嫌いなもの：無茶ぶり・感情的な怒鳴り声・ルール無視",
+      "gap": "「指示待ち・器用貧乏」と見られがちだが、本当は全体のボトルネックを誰よりも正確に把握している参謀。",
+      "invest": "フランチャイズ運営／業務委託・BPOマネジメント／共同出資型の店舗・事業運営"
+    }
+  },
+  {
+    "code": "IGTP",
+    "mbti": "INTP風",
+    "name": "しゃっちょーさん",
+    "roast": "呼び方がゆるすぎ(笑) でも、周りに愛されてる証拠ですよ。",
+    "quote": "「え〜、そんなこと言われてもなぁ（笑）」",
+    "advice": "聞き役に回りつつ、短いツッコミを入れると最高にハマります。",
+    "item": "革の財布",
+    "drink": "森伊蔵 ロック",
+    "paidSections": {
+      "personality": "脱力系でありながら構造理解が深い柔軟型。権威を振りかざさない距離感で、優秀なクリエイターや実力者を集める。",
+      "likesDislikes": "好きなもの：ゆるい雑談・裏話・マイペースな時間／嫌いなもの：威圧的なマウンティング・形式ばった挨拶・束縛",
+      "gap": "「適当・危機感がない」と見られがちだが、本当は要点を押さえた上で『無駄な力みを抜く最適解』を選んでいる。",
+      "invest": "サブスク型メディア・ニッチEC／受託開発・AIツール運用／小規模高利益のデジタル事業"
+    }
+  },
+  {
+    "code": "IGTC",
+    "mbti": "INTJ風",
+    "name": "理想の上司タイプ社長",
+    "roast": "漫画の主人公みたいに出来すぎ(笑) でも、理想の上司像そのものですよね。",
+    "quote": "「大丈夫、責任は全部僕が取るから。」",
+    "advice": "完璧な上司像を少し緩めて、ちょっとした弱音をこぼすと距離が縮まります。",
+    "item": "機械式時計",
+    "drink": "オーパス・ワン",
+    "paidSections": {
+      "personality": "責任感・先見性・育成力を兼ね備えた完成型。ピンチほど冷静で、部下の成長を事業成長へ直結させることができる。",
+      "likesDislikes": "好きなもの：約束を守る人・長期戦・深い対話／嫌いなもの：責任転嫁・場当たり的な指示・不誠実",
+      "gap": "「隙がない・完璧超人」と見られがちだが、本当は孤独を抱えやすく、信頼できる相手にだけ甘えたいと思っている。",
+      "invest": "教育・エドテック領域／ハイエンドB2BSaaS／共同創業・ベンチャー支援ファンド"
+    }
+  },
+  {
+    "code": "ISFP",
+    "mbti": "ISFP風",
+    "name": "話長い社長",
+    "roast": "話長すぎ、正直後半聞いてません(笑) でも、それだけ語れる経験があるってことですよね。",
+    "quote": "「でね、その話にはまだ続きがあって……」",
+    "advice": "1エピソードを3分以内で終わらせると「もっと聞きたい！」と言われます。",
+    "item": "高級ボールペン",
+    "drink": "バランタイン 17年 水割り",
+    "paidSections": {
+      "personality": "体験知とストーリーテリングを武器にする職人型。過去の成功も失敗も物語に変え、ファン化を生み出す力がある。",
+      "likesDislikes": "好きなもの：武勇伝の共有・こだわり抜いた道具・余韻／嫌いなもの：結論だけの要約・軽視される過去・急かされること",
+      "gap": "「自慢話が多い・くどい」と見られがちだが、本当は相手にも同じ熱量で成功してほしいと願うお人好し。",
+      "invest": "講座・コミュニティ事業／地域密着の専門サービス／ドキュメンタリー・出版系コンテンツ"
+    }
+  },
+  {
+    "code": "ISFC",
+    "mbti": "ISFJ風",
+    "name": "ちょっとエロい社長",
+    "roast": "下ネタ多すぎ(笑) でも、そのくらい人間くさい方が一緒にいて楽しいです。",
+    "quote": "「いや、これはあくまで大人の雑談だから！」",
+    "advice": "冗談のあとに相手を気遣う一言を添えると一気にモテます。",
+    "item": "上品な香水",
+    "drink": "モエ・エ・シャンドン",
+    "paidSections": {
+      "personality": "ユーモアと距離感の詰め方が巧みな愛され型。緊張をほぐす一言で場の壁を壊し、リピート率を高めるムードメーカー。",
+      "likesDislikes": "好きなもの：大人のジョーク・照れ笑い・心地よい距離感／嫌いなもの：説教くさい空気・冷めた反応・気取りすぎ",
+      "gap": "「軽い・チャラい」と見られがちだが、本当は相手の機嫌や限界を察して、空気を壊さないように道化を演じている。",
+      "invest": "ナイトエンタメ・会員制バー／ギフト・美容系EC／イベントMC・交流会プロデュース"
+    }
+  },
+  {
+    "code": "ISTP",
+    "mbti": "ISTP風",
+    "name": "メロい社長",
+    "roast": "すぐ感傷的になりすぎ(笑) でも、情に厚いからこそ愛される社長なんですよね。",
+    "quote": "「……やっぱり、人との縁って大事だよな。」",
+    "advice": "素直な感想を口にするだけで場がしっとりと温まります。",
+    "item": "リネンのハンカチ",
+    "drink": "ジントニック",
+    "paidSections": {
+      "personality": "情の深さと美意識が共鳴するロマンチスト型。損得勘定を超えた『ご縁』を大切にし、熱量の高いコアファンを育てる。",
+      "likesDislikes": "好きなもの：再会・名曲・雨上がりの夜／嫌いなもの：ドライな損得計算・使い捨ての関係・冷笑",
+      "gap": "「情緒不安定・甘い」と見られがちだが、本当は人の痛みに寄り添える稀有な感性を持ち、決断時は芯が通っている。",
+      "invest": "ブティックホテル・隠れ家空間／クラフト酒・焙煎・香水／ファンコミュニティ運営"
+    }
+  },
+  {
+    "code": "ISTC",
+    "mbti": "ISTJ風",
+    "name": "社長なの?車長だろ?",
+    "roast": "正直、社長感ゼロです(笑) でも、気取らない親しみやすさがお客さんに愛される理由ですよね。",
+    "quote": "「いやいや、僕なんて全然普通ですよ。」",
+    "advice": "無理に成金っぽく振る舞わず、落ち着いたトーンで接するのが一番です。",
+    "item": "手入れされた革靴",
+    "drink": "レモンサワー",
+    "paidSections": {
+      "personality": "堅実さと継続力で勝ち残る実直型。派手な演出は不要でも、約束と品質を守り抜くことで圧倒的な信頼を積み上げる。",
+      "likesDislikes": "好きなもの：変わらない味・誠実な仕事・静かな晩酌／嫌いなもの：誇大広告・虚勢・約束破り",
+      "gap": "「地味・オーラがない」と見られがちだが、本当は資金繰りやリスク管理が最も堅牢で、不況に強い本物のサバイバー。",
+      "invest": "高配当・インカム投資／保守・メンテナンス事業／堅実な地域インフラ・物流"
+    }
+  }
+];
+
+let qIndex = 0, rawAnswers = [], currentResult = null;
+const flat = [];
+AXES.forEach((axis, ai) => axis.qs.forEach(q => flat.push({ axis: ai, q })));
+
+function showQ() {
+  const item = flat[qIndex];
+  const pct = Math.round((qIndex / 8) * 100);
+  document.getElementById('axisTag').textContent = AXES[item.axis].tag;
+  document.getElementById('qnum').textContent = 'QUESTION ' + String(qIndex + 1).padStart(2, '0') + ' / 08';
+  document.getElementById('qpct').textContent = pct + '%';
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('qtext').textContent = item.q.text;
+  const opts = document.getElementById('opts');
+  opts.innerHTML = '';
+  item.q.opts.forEach((label, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.textContent = label;
+    btn.onclick = () => {
+      rawAnswers.push(i);
+      qIndex++;
+      if (qIndex < 8) showQ(); else showResult();
+    };
+    opts.appendChild(btn);
+  });
+}
+
+function showResult() {
+  document.getElementById('quiz').style.display = 'none';
+  const bits = [];
+  for (let a = 0; a < 4; a++) {
+    const q1 = rawAnswers[a * 2], q2 = rawAnswers[a * 2 + 1];
+    bits.push(q1 === q2 ? q1 : q2);
+  }
+  const idx = bits[0]*8 + bits[1]*4 + bits[2]*2 + bits[3];
+  currentResult = RESULTS[idx];
+  document.getElementById('typeCode').textContent = currentResult.code + '  //  ' + currentResult.mbti;
+  document.getElementById('typeName').textContent = currentResult.name;
+  document.getElementById('roastText').textContent = currentResult.roast;
+  document.getElementById('quoteText').textContent = '社長の口癖：' + currentResult.quote;
+  document.getElementById('adviceText').textContent = currentResult.advice;
+  document.getElementById('itemText').textContent = currentResult.item;
+  document.getElementById('drinkText').textContent = currentResult.drink;
+
+  document.getElementById('paidPersonality').textContent = currentResult.paidSections.personality;
+  document.getElementById('paidLikesDislikes').textContent = currentResult.paidSections.likesDislikes;
+  document.getElementById('paidGap').textContent = currentResult.paidSections.gap;
+  document.getElementById('paidInvest').textContent = currentResult.paidSections.invest;
+  document.getElementById('paidDossier').style.display = 'none';
+
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('startBtn').onclick = () => {
+  document.getElementById('start').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  qIndex = 0; rawAnswers = []; showQ();
+};
+document.getElementById('payBtn').onclick = () => {
+  if (!currentResult) return;
+  const box = document.getElementById('paidDossier');
+  box.style.display = box.style.display === 'block' ? 'none' : 'block';
+};
+document.getElementById('retryBtn').onclick = () => {
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('start').style.display = 'block';
+};
+document.getElementById('start').style.display = 'block';
+</script>
+</body>
+</html>
